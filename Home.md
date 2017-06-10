@@ -11,6 +11,7 @@ $ composer update
 
 Paramétrage :
 - dans config.yml -> doctrine:dbal:driver
+mettre pdo_pgsql à la place de pdo_mysql
 
 Mise à jour BDD :
 $ php bin/console doctrine:schema:update --force
