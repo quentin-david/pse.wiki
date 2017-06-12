@@ -6,12 +6,25 @@ Paquets supplémentaires :
 - composer
 - php7.0-pgsql
 
+Mettre ou remettre les variables d'environnement :
+$ export https_proxy=http://10.154.61.3:3128/
+$ export http_proxy=http://10.154.61.3:3128/
+$ export HTTP_PROXY=http://10.154.61.3:3128/
+$ export HTTPS_PROXY=http://10.154.61.3:3128/
+
+Recuperer le code depuis GitHub :
+(dans /var/wwww/html/fragoso/) $ git pull
+-> supprimer tous les fichiers qui font conflit (sauf app/config/parameters.yml)
+relancer $ git pull
+
 Installation de FOSUserBundle :
 $ composer update
 
+[
 Paramétrage :
 - dans config.yml -> doctrine:dbal:driver
 mettre pdo_pgsql à la place de pdo_mysql
+] (deja fait normalement)
 
 Mise à jour BDD :
 $ php bin/console doctrine:schema:update --force
@@ -20,4 +33,5 @@ Creation utilisateur admin :
 $ php bin/console fos:user:create
 $ php bin/console fos:user:promote -> ROLE_ADMIN
 
-
+Lancement du serveur :
+$ php bin/console server:run mon_addr_ip:8080
